@@ -1,0 +1,105 @@
+# AI网格交易系统配置
+
+# 交易对配置 - 可同时运行多个
+symbols:
+  - symbol: BTCUSDT
+    base_asset: BTC
+    quote_asset: USDT
+    investment: 1000          # 该交易对投入金额(USDT)
+    leverage: 1               # 杠杆倍数（1为现货）
+
+# 交易所配置
+exchange:
+  name: binance             # 支持: binance, binance_futures
+  testnet: true             # true=测试网, false=真实交易
+  api_key: ""               # 从环境变量读取更安全
+  api_secret: ""            # 从环境变量读取更安全
+
+# ==========================================
+# AI网格核心参数（复刻截图中的设置）
+# ==========================================
+ai_grid:
+  # 基础网格间距（%）
+  base_sell_pct: 2.5        # 看涨时卖单间距
+  base_buy_pct: 2.9         # 看涨时买单间距
+  震荡_sell_pct: 1.9       # 震荡时卖单间距
+  
+  # 层级系统
+  max_layers: 10            # 最大网格层级
+  layer_threshold: 3        # 风险层级阈值（3层开始风控）
+  
+  # 动态调整倍数（截图中的逻辑）
+  spacing_multiplier_1: 1.5   # 3层以上间距倍数
+  spacing_multiplier_2: 1.6   # 6层以上间距倍数
+  
+  # 风险控制（截图中的保护机制）
+  max_orders_per_5min: 10     # 5分钟最大同向订单数
+  max_orders_per_15sec: 5     # 15秒最大同向订单数（触发停止）
+  emergency_spacing: 5.0      # 紧急情况下间距(%)
+  
+  # 资金配置
+  total_investment: 1000      # 总投资额(USDT)
+  max_position_pct: 80        # 最大仓位比例(%)
+  single_grid_amount: 10      # 单个网格金额(USDT)
+
+# ==========================================
+# AI分析参数
+# ==========================================
+ai_analysis:
+  trend_analysis_period: 60     # 趋势分析周期(秒)
+  volatility_period: 60         # 波动率计算周期(秒)
+  trend_threshold: 0.5          # 趋势判断阈值
+  volatility_threshold: 2.0     # 高波动阈值(%)
+  
+  # 技术指标权重
+  indicators:
+    rsi_weight: 0.3
+    ma_weight: 0.4
+    momentum_weight: 0.3
+
+# ==========================================
+# 监控配置
+# ==========================================
+monitoring:
+  enable_web_dashboard: true
+  dashboard_port: 8080
+  refresh_interval: 1           # 数据刷新间隔(秒)
+  
+  # 告警Webhook（可选）
+  alert_webhook: ""             # 钉钉/飞书机器人地址
+
+# ==========================================
+# 日志配置
+# ==========================================
+logging:
+  level: INFO                   # DEBUG, INFO, WARNING, ERROR
+  file: logs/trading.log
+  max_size: 100MB
+  backup_count: 10
+  
+# ==========================================
+# 数据存储
+# ==========================================
+data_storage:
+  db_path: data/trading.db
+  auto_backup: true
+  backup_interval_hours: 24
+  retention_days: 90            # 数据保留天数
+
+# ==========================================
+# 通知配置（环境变量优先）
+# ==========================================
+notifications:
+  dingtalk:
+    enabled: false
+    webhook: ""                 # DINGTALK_WEBHOOK
+    secret: ""
+    
+  telegram:
+    enabled: false
+    bot_token: ""               # TELEGRAM_BOT_TOKEN
+    chat_id: ""                 # TELEGRAM_CHAT_ID
+    
+  feishu:
+    enabled: false
+    webhook: ""                 # FEISHU_WEBHOOK

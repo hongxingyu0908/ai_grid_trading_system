@@ -1,0 +1,21 @@
+ai_grid_trading_system/
+├── config/
+│   └── config.yaml          # 主配置文件
+├── src/
+│   ├── main.py              # 程序入口
+│   ├── strategies/
+│   │   └── ai_grid_strategy.py  # 核心策略（复刻截图）
+│   ├── exchanges/
+│   │   ├── binance_client.py    # 交易所接口
+│   │   └── websocket_client.py  # 实时数据
+│   ├── backtest/
+│   │   └── backtest_engine.py   # 回测系统
+│   └── dashboard/
+│       └── web_dashboard.py     # Web监控
+├── docker/
+│   ├── Dockerfile
+│   └── docker-compose.yml
+├── logs/                    # 日志目录
+├── start.sh                 # Linux/Mac启动脚本
+├── start.bat                # Windows启动脚本
+└── requirements.txt
